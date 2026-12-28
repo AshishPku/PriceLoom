@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#312E81"/>
+      <stop offset="55%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="200" rx="20" fill="url(#bg1)"/>
+  <circle cx="310" cy="36" r="72" fill="#818CF8" opacity="0.22"/>
+  <circle cx="46" cy="176" r="58" fill="#34D399" opacity="0.22"/>
+  <rect x="24" y="26" width="206" height="92" rx="14" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-opacity="0.28"/>
+  <rect x="38" y="42" width="84" height="10" rx="5" fill="#A5B4FC"/>
+  <rect x="38" y="60" width="174" height="8" rx="4" fill="#FFFFFF" opacity="0.9"/>
+  <rect x="38" y="76" width="142" height="8" rx="4" fill="#FFFFFF" opacity="0.65"/>
+  <rect x="38" y="94" width="106" height="16" rx="8" fill="#10B981"/>
+  <text x="91" y="105" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#FFFFFF">SAVE ₹7,450 TODAY</text>
+  <!-- Sparkle AI Badge -->
+  <circle cx="290" cy="108" r="38" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-opacity="0.3"/>
+  <path d="M290 80 L297 101 L318 108 L297 115 L290 136 L283 115 L262 108 L283 101 Z" fill="#FDE68A"/>
+  <!-- Bottom bar -->
+  <rect x="24" y="138" width="312" height="36" rx="12" fill="#0F172A" fill-opacity="0.45"/>
+  <text x="42" y="160" font-family="Chivo Mono,monospace" font-size="11" font-weight="600" fill="#E0E7FF">AI AGENT • ONLINE + OFFLINE + CARDS</text>
+</svg>

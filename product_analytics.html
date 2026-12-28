@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Price Graph & Seller Trust | Priceloom</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'brand': '#4F46E5',
+            'brand-dark': '#3730A3',
+            'brand-light': '#6366F1',
+            'brand-soft': '#E0E7FF',
+            'brand-tint': '#EEF2FF',
+            'mint': '#059669',
+            'mint-light': '#10B981',
+            'mint-soft': '#D1FAE5',
+            'accent': '#F59E0B',
+            'accent-deep': '#D97706',
+            'accent-soft': '#FEF3C7',
+            'surface': '#F8FAFC',
+            'card': '#FFFFFF',
+            'ink': '#0F172A',
+            'muted': '#64748B',
+            'line': '#E2E8F0',
+            'danger': '#DC2626',
+          },
+          fontFamily: {
+            'display': ['"Outfit"', 'sans-serif'],
+            'body': ['"Inter"', 'sans-serif'],
+            'mono': ['"Chivo Mono"', 'monospace'],
+          },
+          borderRadius: {
+            'sm': '6px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '22px',
+            'full': '9999px',
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --pl-bg: #F8FAFC;
+      --pl-surface: #FFFFFF;
+      --pl-ink: #0F172A;
+      --pl-muted: #64748B;
+      --pl-primary: #4F46E5;
+      --pl-mint: #059669;
+      --pl-border: #E2E8F0;
+      --pl-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .btn-primary {
+      background: linear-gradient(135deg, #4F46E5, #6366F1);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.28);
+      transition: transform 0.16s ease, filter 0.16s ease;
+    }
+    .btn-primary:active { transform: scale(0.97); }
+    .btn-mint {
+      background: linear-gradient(135deg, #059669, #10B981);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(5, 150, 105, 0.26);
+      transition: transform 0.16s ease;
+    }
+    .btn-mint:active { transform: scale(0.97); }
+    .card-soft {
+      background: #FFFFFF;
+      border: 1px solid var(--pl-border);
+      box-shadow: var(--pl-shadow);
+    }
+    .ai-fab-icon {
+      width: 52px; height: 52px; display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 50%; background: linear-gradient(145deg, #4F46E5, #059669); color: #FFFFFF; font-size: 25px;
+      box-shadow: 0 8px 18px rgba(79, 70, 229, 0.34), 0 0 0 4px #EEF2FF;
+      margin-top: -16px;
+      transition: transform 0.16s ease;
+    }
+    .ai-fab-icon:active { transform: scale(0.93); }
+
+    /* Desktop Android Device Presentation Board */
+    html, body { min-height: 100%; background: #E7ECF5; margin: 0; font-family: 'Inter', sans-serif; color: var(--pl-ink); }
+    body {
+      min-height: 100vh; padding: 54px 20px 36px; display: flex; align-items: flex-start; justify-content: center; position: relative;
+      background-image: radial-gradient(circle at 15% 10%, rgba(255,255,255,0.92), transparent 34%), radial-gradient(circle at 85% 85%, rgba(79,70,229,0.14), transparent 38%);
+    }
+    body::before {
+      content: "PRICELOOM / AI SHOPPING INTELLIGENCE • ANDROID PROTOTYPE";
+      position: absolute; top: 20px; left: 26px; font: 800 11px Inter, Arial, sans-serif; letter-spacing: .16em; color: #312E81;
+    }
+    body::after {
+      content: "INDIGO & EMERALD • 390 × 844";
+      position: absolute; top: 20px; right: 26px; font: 700 10px Inter, Arial, sans-serif; letter-spacing: .12em; color: #475569;
+    }
+    .app-shell {
+      width: 390px; max-width: 390px; height: min(844px, calc(100vh - 96px)); min-height: 660px; max-height: 844px;
+      margin: 0 auto; position: relative; overflow: hidden;
+      border: 9px solid #0F172A; border-radius: 42px; background: var(--pl-bg);
+      box-shadow: 0 0 0 1px #FFFFFF, 0 26px 70px rgba(15, 23, 42, 0.22);
+      display: flex; flex-direction: column;
+    }
+    .app-scroll {
+      flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    }
+    .app-scroll::-webkit-scrollbar { display: none; }
+    nav[aria-label="Main navigation"] {
+      position: absolute; left: 0; right: 0; bottom: 0; width: 100%; z-index: 30;
+    }
+
+    /* Native Full-Screen Smooth Experience on Mobile Android Devices */
+    @media (max-width: 480px) {
+      body { padding: 0 !important; background: var(--pl-bg) !important; }
+      body::before, body::after { display: none !important; }
+      .app-shell {
+        width: 100vw !important; max-width: 100vw !important;
+        height: 100dvh !important; max-height: none !important; min-height: 100dvh !important;
+        border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="app-scroll pb-[88px]">
+      <header class="sticky top-0 z-20 bg-surface/95 backdrop-blur-md border-b border-line px-4 py-3 flex items-center justify-between">
+        <a href="home_discover.html" class="w-9 h-9 rounded-full bg-white border border-line flex items-center justify-center text-ink">
+          <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+        </a>
+        <h1 class="font-display font-extrabold text-sm text-ink">Price &amp; Trust Analytics</h1>
+        <a href="alerts_notifications.html" class="px-2.5 py-1.5 rounded-full bg-brand-tint text-brand text-[11px] font-bold">+ Alert</a>
+      </header>
+
+      <main class="px-4 pt-4 flex flex-col gap-4">
+        <section class="p-3.5 rounded-2xl card-soft flex items-center gap-3">
+          <img src="assets/laptop-dev.svg" alt="ASUS Vivobook 16" class="rounded-xl object-cover shrink-0" style="width:72px;height:72px;">
+          <div class="min-w-0">
+            <h2 class="font-display font-bold text-sm text-ink leading-snug">ASUS Vivobook 16 (i5-12500H, 16GB/512GB)</h2>
+            <div class="flex items-baseline gap-2 mt-1">
+              <span class="font-mono font-extrabold text-lg text-brand">₹49,990</span>
+              <span class="text-[11px] text-mint font-semibold">From ₹44,490 w/ offers</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Intelligent Purchase Timing Gauge -->
+        <section class="p-4 rounded-2xl bg-gradient-to-r from-[#059669] to-[#10B981] text-white shadow-md flex items-center justify-between gap-3">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-100">AI Purchase Timing Signal</span>
+            <p class="font-display font-extrabold text-lg mt-0.5">BUY NOW — 92% Score</p>
+            <p class="text-[11px] text-emerald-50">₹4,500 below 90-day average • Only 8% chance of dropping further in 14 days.</p>
+          </div>
+          <span class="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[28px]">trending_down</span>
+          </span>
+        </section>
+
+        <!-- Interactive Price History Graph (30D / 90D / 1Y) -->
+        <section class="p-4 rounded-2xl card-soft flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display font-bold text-sm text-ink">Historical Price Graph</h3>
+            <div class="inline-flex p-0.5 rounded-full bg-surface border border-line text-[11px]">
+              <button type="button" onclick="setGraph('30d', this)" class="g-btn px-2.5 py-1 rounded-full bg-brand text-white font-bold">30D</button>
+              <button type="button" onclick="setGraph('90d', this)" class="g-btn px-2.5 py-1 rounded-full text-muted font-semibold">90D</button>
+              <button type="button" onclick="setGraph('1y', this)" class="g-btn px-2.5 py-1 rounded-full text-muted font-semibold">1Y</button>
+            </div>
+          </div>
+
+          <div class="w-full rounded-xl bg-surface border border-line p-2.5">
+            <svg viewBox="0 0 300 110" class="w-full h-28 overflow-visible">
+              <defs>
+                <linearGradient id="areaG" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#4F46E5" stop-opacity="0.28"/>
+                  <stop offset="100%" stop-color="#4F46E5" stop-opacity="0.02"/>
+                </linearGradient>
+              </defs>
+              <line x1="0" y1="25" x2="300" y2="25" stroke="#E2E8F0" stroke-dasharray="4 4"/>
+              <line x1="0" y1="60" x2="300" y2="60" stroke="#E2E8F0" stroke-dasharray="4 4"/>
+              <line x1="0" y1="95" x2="300" y2="95" stroke="#E2E8F0" stroke-dasharray="4 4"/>
+              <path id="g-area" d="M0,45 L50,40 L100,48 L150,30 L200,52 L250,68 L300,88 L300,110 L0,110 Z" fill="url(#areaG)"/>
+              <path id="g-line" d="M0,45 L50,40 L100,48 L150,30 L200,52 L250,68 L300,88" fill="none" stroke="#4F46E5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle id="g-dot" cx="300" cy="88" r="5" fill="#10B981" stroke="#FFFFFF" stroke-width="2"/>
+            </svg>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="p-2 rounded-xl bg-surface"><p class="text-[10px] text-muted">Lowest</p><p id="st-low" class="font-mono font-bold text-xs text-mint">₹44,990</p></div>
+            <div class="p-2 rounded-xl bg-surface"><p class="text-[10px] text-muted">Average</p><p id="st-avg" class="font-mono font-bold text-xs text-ink">₹49,990</p></div>
+            <div class="p-2 rounded-xl bg-surface"><p class="text-[10px] text-muted">Highest</p><p id="st-high" class="font-mono font-bold text-xs text-danger">₹54,990</p></div>
+          </div>
+
+          <div class="p-2.5 rounded-xl bg-mint-soft/60 border border-emerald-200 flex items-center gap-2 text-[11px] text-ink">
+            <span class="material-symbols-outlined text-mint text-[18px]">verified</span>
+            <span><strong>Fake Discount Check:</strong> Passed! No artificial MRP hike detected in last 30 days.</span>
+          </div>
+        </section>
+
+        <!-- Available Bank & Card Offers Summary (No Saved Cards Needed) -->
+        <section class="p-4 rounded-2xl card-soft flex flex-col gap-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display font-bold text-sm text-ink">Available Bank Offers Summary</h3>
+            <span class="text-[10px] font-bold text-muted">On-Demand</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-brand-tint border border-brand-soft flex items-center justify-between">
+            <div><p class="text-xs font-bold text-ink">Flipkart + HDFC Credit Card</p><p class="text-[10px] text-mint font-semibold">₹4,500 Instant Off • 3-day ETA</p></div>
+            <span class="font-mono font-extrabold text-sm text-brand">₹45,490</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-surface border border-line flex items-center justify-between">
+            <div><p class="text-xs font-bold text-ink">Amazon + SBI Credit Card</p><p class="text-[10px] text-muted">5% Statement Cashback • 2-day ETA</p></div>
+            <span class="font-mono font-bold text-sm text-ink">₹46,540</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-surface border border-line flex items-center justify-between">
+            <div><p class="text-xs font-bold text-ink">Croma Offline (1.4 km) + SBI Card</p><p class="text-[10px] text-mint font-semibold">Walk-in Today • Instant GST Bill</p></div>
+            <span class="font-mono font-extrabold text-sm text-mint">₹44,490</span>
+          </div>
+        </section>
+
+        <!-- Seller Authenticity & Intelligence -->
+        <section class="p-4 rounded-2xl card-soft flex flex-col gap-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display font-bold text-sm text-ink">Seller Authenticity Intelligence</h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-mint-soft text-mint font-mono text-xs font-bold">94 / 100</span>
+          </div>
+          <p class="text-xs text-muted">Seller: <strong class="text-ink">SVPeripherals (Authorized ASUS Partner)</strong></p>
+          <div class="grid grid-cols-2 gap-2 text-[11px]">
+            <div class="p-2 rounded-xl bg-surface">✓ Brand Warranty Valid</div>
+            <div class="p-2 rounded-xl bg-surface">✓ Fake Review Burst: 0%</div>
+            <div class="p-2 rounded-xl bg-surface">✓ 98.4% On-Time Dispatch</div>
+            <div class="p-2 rounded-xl bg-surface">✓ 7-Day Service Center Replace</div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <nav id="main-nav" aria-label="Main navigation" class="bg-white/95 backdrop-blur-md border-t border-line grid grid-cols-5 items-center min-h-[68px] px-1">
+      <a href="home_discover.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 py-2 text-brand font-bold">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">home</span>
+        <span class="text-[11px]">Home</span>
+      </a>
+      <a href="online_offline_radar.html" class="flex flex-col items-center justify-center gap-0.5 py-2 text-muted hover:text-ink font-medium">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">radar</span>
+        <span class="text-[11px]">Radar</span>
+      </a>
+      <a href="ai_shopping_agent.html" class="flex flex-col items-center justify-center gap-0.5 py-1 text-brand">
+        <span class="ai-fab-icon material-symbols-outlined" aria-hidden="true">auto_awesome</span>
+        <span class="text-[11px] font-bold">AI Agent</span>
+      </a>
+      <a href="basket_optimizer.html" class="flex flex-col items-center justify-center gap-0.5 py-2 text-muted hover:text-ink font-medium">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">shopping_basket</span>
+        <span class="text-[11px]">Basket</span>
+      </a>
+      <a href="my_profile.html" class="flex flex-col items-center justify-center gap-0.5 py-2 text-muted hover:text-ink font-medium">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+        <span class="text-[11px]">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    const GRAPHS = {
+      '30d': { line: 'M0,45 L50,40 L100,48 L150,30 L200,52 L250,68 L300,88', y: 88, low: '₹44,990', avg: '₹49,990', high: '₹54,990' },
+      '90d': { line: 'M0,32 L50,44 L100,26 L150,55 L200,48 L250,62 L300,88', y: 88, low: '₹44,990', avg: '₹50,850', high: '₹56,990' },
+      '1y':  { line: 'M0,18 L50,24 L100,38 L150,32 L200,58 L250,46 L300,88', y: 88, low: '₹44,490', avg: '₹52,400', high: '₹59,990' }
+    };
+    function setGraph(k, btn) {
+      document.querySelectorAll('.g-btn').forEach(b => b.className = 'g-btn px-2.5 py-1 rounded-full text-muted font-semibold');
+      btn.className = 'g-btn px-2.5 py-1 rounded-full bg-brand text-white font-bold';
+      const g = GRAPHS[k];
+      document.getElementById('g-line').setAttribute('d', g.line);
+      document.getElementById('g-area').setAttribute('d', g.line + ' L300,110 L0,110 Z');
+      document.getElementById('g-dot').setAttribute('cy', g.y);
+      document.getElementById('st-low').textContent = g.low;
+      document.getElementById('st-avg').textContent = g.avg;
+      document.getElementById('st-high').textContent = g.high;
+    }
+  </script>
+</body>
+</html>

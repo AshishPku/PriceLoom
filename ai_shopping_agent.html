@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>AI Shopping Agent | Priceloom</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'brand': '#4F46E5',
+            'brand-dark': '#3730A3',
+            'brand-light': '#6366F1',
+            'brand-soft': '#E0E7FF',
+            'brand-tint': '#EEF2FF',
+            'mint': '#059669',
+            'mint-light': '#10B981',
+            'mint-soft': '#D1FAE5',
+            'accent': '#F59E0B',
+            'accent-deep': '#D97706',
+            'accent-soft': '#FEF3C7',
+            'surface': '#F8FAFC',
+            'card': '#FFFFFF',
+            'ink': '#0F172A',
+            'muted': '#64748B',
+            'line': '#E2E8F0',
+            'danger': '#DC2626',
+          },
+          fontFamily: {
+            'display': ['"Outfit"', 'sans-serif'],
+            'body': ['"Inter"', 'sans-serif'],
+            'mono': ['"Chivo Mono"', 'monospace'],
+          },
+          borderRadius: {
+            'sm': '6px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '22px',
+            'full': '9999px',
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --pl-bg: #F8FAFC;
+      --pl-surface: #FFFFFF;
+      --pl-ink: #0F172A;
+      --pl-muted: #64748B;
+      --pl-primary: #4F46E5;
+      --pl-mint: #059669;
+      --pl-border: #E2E8F0;
+      --pl-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .btn-primary {
+      background: linear-gradient(135deg, #4F46E5, #6366F1);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.28);
+      transition: transform 0.16s ease, filter 0.16s ease;
+    }
+    .btn-primary:active { transform: scale(0.97); }
+    .btn-mint {
+      background: linear-gradient(135deg, #059669, #10B981);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(5, 150, 105, 0.26);
+      transition: transform 0.16s ease;
+    }
+    .btn-mint:active { transform: scale(0.97); }
+    .card-soft {
+      background: #FFFFFF;
+      border: 1px solid var(--pl-border);
+      box-shadow: var(--pl-shadow);
+    }
+    .ai-fab-icon {
+      width: 52px; height: 52px; display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 50%; background: linear-gradient(145deg, #4F46E5, #059669); color: #FFFFFF; font-size: 25px;
+      box-shadow: 0 8px 18px rgba(79, 70, 229, 0.34), 0 0 0 4px #EEF2FF;
+      margin-top: -16px;
+      transition: transform 0.16s ease;
+    }
+    .ai-fab-icon:active { transform: scale(0.93); }
+
+    /* Desktop Android Device Presentation Board */
+    html, body { min-height: 100%; background: #E7ECF5; margin: 0; font-family: 'Inter', sans-serif; color: var(--pl-ink); }
+    body {
+      min-height: 100vh; padding: 54px 20px 36px; display: flex; align-items: flex-start; justify-content: center; position: relative;
+      background-image: radial-gradient(circle at 15% 10%, rgba(255,255,255,0.92), transparent 34%), radial-gradient(circle at 85% 85%, rgba(79,70,229,0.14), transparent 38%);
+    }
+    body::before {
+      content: "PRICELOOM / AI SHOPPING INTELLIGENCE • ANDROID PROTOTYPE";
+      position: absolute; top: 20px; left: 26px; font: 800 11px Inter, Arial, sans-serif; letter-spacing: .16em; color: #312E81;
+    }
+    body::after {
+      content: "INDIGO & EMERALD • 390 × 844";
+      position: absolute; top: 20px; right: 26px; font: 700 10px Inter, Arial, sans-serif; letter-spacing: .12em; color: #475569;
+    }
+    .app-shell {
+      width: 390px; max-width: 390px; height: min(844px, calc(100vh - 96px)); min-height: 660px; max-height: 844px;
+      margin: 0 auto; position: relative; overflow: hidden;
+      border: 9px solid #0F172A; border-radius: 42px; background: var(--pl-bg);
+      box-shadow: 0 0 0 1px #FFFFFF, 0 26px 70px rgba(15, 23, 42, 0.22);
+      display: flex; flex-direction: column;
+    }
+    .app-scroll {
+      flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    }
+    .app-scroll::-webkit-scrollbar { display: none; }
+    nav[aria-label="Main navigation"] {
+      position: absolute; left: 0; right: 0; bottom: 0; width: 100%; z-index: 30;
+    }
+
+    /* Native Full-Screen Smooth Experience on Mobile Android Devices */
+    @media (max-width: 480px) {
+      body { padding: 0 !important; background: var(--pl-bg) !important; }
+      body::before, body::after { display: none !important; }
+      .app-shell {
+        width: 100vw !important; max-width: 100vw !important;
+        height: 100dvh !important; max-height: none !important; min-height: 100dvh !important;
+        border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="app-scroll pb-[88px]">
+      <header class="sticky top-0 z-20 bg-surface/95 backdrop-blur-md border-b border-line px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded-full btn-primary flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">auto_awesome</span></span>
+          <div>
+            <h1 class="font-display font-extrabold text-sm text-ink leading-tight">Priceloom AI Agent</h1>
+            <p class="text-[10px] text-mint font-bold">● Online + Offline + On-Demand Offers</p>
+          </div>
+        </div>
+        <span class="px-2.5 py-1 rounded-full bg-mint-soft text-mint text-[10px] font-bold">NO CARD SAVED</span>
+      </header>
+
+      <main class="px-4 pt-3.5 flex flex-col gap-4">
+        <!-- Prompt Input Card -->
+        <section class="p-3.5 rounded-2xl card-soft flex flex-col gap-2.5">
+          <label for="ai-prompt" class="text-[11px] font-bold text-brand uppercase tracking-wide">Ask AI What You Want to Buy</label>
+          <textarea id="ai-prompt" rows="3" class="w-full p-2.5 rounded-xl bg-surface border border-line text-xs text-ink leading-relaxed focus:border-brand focus:ring-0">I need a laptop for development under 50K. I have HDFC and SBI credit cards. I need everything within 7 days.</textarea>
+
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+            <button type="button" onclick="loadPreset('laptop')" class="shrink-0 px-2.5 py-1 rounded-full bg-brand-soft text-brand text-[10px] font-bold">Dev Laptop + HDFC/SBI</button>
+            <button type="button" onclick="loadPreset('laptop_nocard')" class="shrink-0 px-2.5 py-1 rounded-full bg-surface border border-line text-ink text-[10px] font-semibold">Laptop (No Card Mentioned)</button>
+            <button type="button" onclick="loadPreset('grocery')" class="shrink-0 px-2.5 py-1 rounded-full bg-surface border border-line text-ink text-[10px] font-semibold">Groceries &lt;₹1K (15m)</button>
+          </div>
+
+          <button type="button" onclick="runAgent()" class="w-full py-2.5 rounded-full btn-primary font-display font-bold text-xs flex items-center justify-center gap-1.5">
+            <span class="material-symbols-outlined text-[17px]">bolt</span>
+            <span>Generate Optimized Shopping Summary</span>
+          </button>
+        </section>
+
+        <!-- AI Agent Reasoning Pills -->
+        <section id="ai-steps" class="p-3 rounded-2xl bg-brand-tint border border-brand-soft flex flex-col gap-1.5">
+          <p class="text-[10px] font-bold text-brand uppercase">AI Pipeline Summary</p>
+          <div id="ai-pills" class="flex flex-wrap gap-1.5 text-[10px] font-semibold text-ink">
+            <span class="px-2 py-0.5 rounded-full bg-white border border-brand-soft">✓ 16GB RAM + SSD Specs</span>
+            <span class="px-2 py-0.5 rounded-full bg-white border border-brand-soft">✓ 6 Stores + 4 Local Shops</span>
+            <span class="px-2 py-0.5 rounded-full bg-white border border-brand-soft">✓ Prompt Card Offers: HDFC &amp; SBI</span>
+            <span class="px-2 py-0.5 rounded-full bg-white border border-brand-soft">✓ Delivery ≤ 7 Days</span>
+          </div>
+        </section>
+
+        <!-- AI Recommended Shopping Summary -->
+        <section id="ai-plan" class="flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <h2 class="font-display font-bold text-sm text-ink">Optimized Shopping Plan</h2>
+            <span id="plan-save" class="px-2.5 py-0.5 rounded-full bg-mint-soft text-mint font-mono text-[11px] font-bold">SAVES ₹6,460</span>
+          </div>
+
+          <!-- Winner Card -->
+          <div class="p-4 rounded-2xl card-soft border-2 border-brand flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded-full bg-brand text-white text-[10px] font-bold">★ #1 BEST OVERALL PICK</span>
+              <span class="text-[11px] font-bold text-mint">Seller Trust 94/100</span>
+            </div>
+
+            <div class="flex gap-3">
+              <img id="p1-img" src="assets/laptop-dev.svg" alt="Recommended Product" class="w-20 h-20 rounded-xl object-cover shrink-0">
+              <div class="flex-1 min-w-0">
+                <h3 id="p1-title" class="font-display font-bold text-sm text-ink">ASUS Vivobook 16 (i5-12500H, 16GB, 512GB)</h3>
+                <p id="p1-meta" class="text-[11px] text-muted mt-0.5">Ideal for Docker, VS Code &amp; Android Studio</p>
+                <p id="p1-eta" class="text-[11px] text-mint font-semibold mt-1">✓ Delivers in 3 days (beats 7-day limit)</p>
+              </div>
+            </div>
+
+            <!-- Summary Breakdown (Includes Card Offer Only When Asked / Listed as Optional Summary) -->
+            <div class="p-3 rounded-xl bg-surface border border-line flex flex-col gap-1.5 text-xs">
+              <div class="flex justify-between"><span id="p1-store-lbl" class="text-muted">Flipkart Listed Price</span><span id="p1-base" class="font-mono font-semibold text-ink">₹49,990</span></div>
+              <div class="flex justify-between"><span id="p1-card-lbl" class="text-mint font-semibold">HDFC Credit Card Instant Off (from prompt)</span><span id="p1-disc" class="font-mono font-bold text-mint">−₹4,500</span></div>
+              <div class="flex justify-between"><span class="text-muted">Platform &amp; Delivery Fee</span><span class="font-mono text-ink">₹0</span></div>
+              <div class="h-px bg-line my-0.5"></div>
+              <div class="flex justify-between items-baseline">
+                <span class="font-display font-bold text-ink">Final Summary Price</span>
+                <span id="p1-final" class="font-mono font-extrabold text-lg text-brand">₹45,490</span>
+              </div>
+            </div>
+
+            <!-- Bank Offers Summary Box (Generated after customer asks) -->
+            <div id="bank-summary-box" class="p-3 rounded-xl bg-brand-tint/70 border border-brand-soft flex flex-col gap-1 text-[11px]">
+              <p class="font-bold text-brand text-[10px] uppercase">Card &amp; Bank Offers in This Summary</p>
+              <p id="bank-line-1" class="text-ink">• <strong>HDFC Credit Card:</strong> ₹4,500 instant off on Flipkart → <strong>₹45,490</strong></p>
+              <p id="bank-line-2" class="text-ink">• <strong>SBI Credit Card:</strong> ₹5,500 off at Croma Offline (1.4 km) → <strong>₹44,490</strong></p>
+            </div>
+
+            <!-- Offline Alternative Callout -->
+            <div class="p-2.5 rounded-xl bg-accent-soft/70 border border-amber-200 flex items-center justify-between gap-2">
+              <div>
+                <p id="p1-off-title" class="text-[11px] font-bold text-ink">Offline Bonus: Croma Lalpur (1.4 km)</p>
+                <p id="p1-off-sub" class="text-[10px] text-slate-700">Walk-in today with SBI CC = <strong>₹44,490</strong> (₹1,000 cheaper!)</p>
+              </div>
+              <a href="online_offline_radar.html" class="px-2.5 py-1.5 rounded-full bg-white border border-amber-300 text-[10px] font-bold text-accent-deep shrink-0">Radar →</a>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <a href="product_analytics.html" class="py-2 rounded-full bg-brand-tint text-brand text-center text-xs font-bold">Price Graph &amp; Trust</a>
+              <button type="button" onclick="showPlToast('Opening verified store checkout link...')" class="py-2 rounded-full btn-primary text-center text-xs font-bold">Buy Verified Deal</button>
+            </div>
+          </div>
+
+          <!-- Runner-Up -->
+          <div class="p-3.5 rounded-2xl card-soft flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-bold text-muted uppercase">Runner-Up Option</span>
+              <span class="font-mono text-xs font-bold text-ink" id="p2-price">₹46,240</span>
+            </div>
+            <p id="p2-title" class="font-display font-bold text-xs text-ink">Lenovo IdeaPad Slim 3 (Ryzen 5 7530U, 16GB) • Amazon</p>
+            <p id="p2-sub" class="text-[11px] text-muted">With SBI Cashback CC (5% flat) • Arrives in 2 days • Trust Score 96/100</p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="pl-toast" hidden class="absolute bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-ink text-white text-xs font-semibold shadow-lg whitespace-nowrap"></div>
+    <nav id="main-nav" aria-label="Main navigation" class="bg-white/95 backdrop-blur-md border-t border-line grid grid-cols-5 items-center min-h-[68px] px-1">
+      <a href="home_discover.html" class="flex flex-col items-center justify-center gap-0.5 py-2 text-muted hover:text-ink font-medium">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+        <span class="text-[11px]">Home</span>
+      </a>
+      <a href="online_offline_radar.html" class="flex flex-col items-center justify-center gap-0.5 py-2 text-muted hover:text-ink font-medium">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">radar</span>
+        <span class="text-[11px]">Radar</span>
+      </a>
+      <a href="ai_shopping_agent.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 py-1 text-brand">
+        <span class="ai-fab-icon material-symbols-outlined" aria-hidden="true">auto_awesome</span>
+        <span class="text-[11px] font-bold">AI Agent</span>
+      </a>
+      <a href="basket_optimizer.html" class="flex flex-col items-center justify-center gap-0.5 py-2 text-muted hover:text-ink font-medium">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">shopping_basket</span>
+        <span class="text-[11px]">Basket</span>
+      </a>
+      <a href="my_profile.html" class="flex flex-col items-center justify-center gap-0.5 py-2 text-muted hover:text-ink font-medium">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+        <span class="text-[11px]">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    const PRESETS = {
+      laptop: {
+        prompt: 'I need a laptop for development under 50K. I have HDFC and SBI credit cards. I need everything within 7 days.',
+        pills: ['✓ 16GB RAM + SSD Specs', '✓ 6 Stores + 4 Local Shops', '✓ Prompt Card Offers: HDFC & SBI', '✓ Delivery ≤ 7 Days'],
+        save: 'SAVES ₹6,460',
+        img: 'assets/laptop-dev.svg',
+        title: 'ASUS Vivobook 16 (i5-12500H, 16GB, 512GB)',
+        meta: 'Ideal for Docker, VS Code & Android Studio',
+        eta: '✓ Delivers in 3 days (beats 7-day limit)',
+        storeLbl: 'Flipkart Listed Price',
+        base: '₹49,990',
+        cardLbl: 'HDFC Credit Card Instant Off (from prompt)',
+        disc: '−₹4,500',
+        final: '₹45,490',
+        b1: '• <strong>HDFC Credit Card:</strong> ₹4,500 instant off on Flipkart → <strong>₹45,490</strong>',
+        b2: '• <strong>SBI Credit Card:</strong> ₹5,500 off at Croma Offline (1.4 km) → <strong>₹44,490</strong>',
+        offTitle: 'Offline Bonus: Croma Lalpur (1.4 km)',
+        offSub: 'Walk-in today with SBI CC = <strong>₹44,490</strong> (₹1,000 cheaper!)',
+        p2Price: '₹46,240',
+        p2Title: 'Lenovo IdeaPad Slim 3 (Ryzen 5 7530U, 16GB) • Amazon',
+        p2Sub: 'With SBI Cashback CC (5% flat) • Arrives in 2 days • Trust Score 96/100'
+      },
+      laptop_nocard: {
+        prompt: 'I need a laptop for coding under 50K delivered within 7 days.',
+        pills: ['✓ 16GB RAM + SSD Specs', '✓ 6 Stores + 4 Local Shops', '✓ Base UPI / Cash Price Shown', '✓ Delivery ≤ 7 Days'],
+        save: 'SAVES ₹5,000',
+        img: 'assets/laptop-dev.svg',
+        title: 'ASUS Vivobook 16 (i5-12500H, 16GB, 512GB)',
+        meta: 'Best base price without needing any specific credit card',
+        eta: '✓ Delivers in 3 days (beats 7-day limit)',
+        storeLbl: 'Flipkart Base / UPI Price',
+        base: '₹54,990',
+        cardLbl: 'Verified Real Sale Drop (No Card Needed)',
+        disc: '−₹5,000',
+        final: '₹49,990',
+        b1: '• <strong>Optional Extra Savings:</strong> Have HDFC CC? Drops to <strong>₹45,490</strong>',
+        b2: '• <strong>Optional Extra Savings:</strong> Have SBI CC? Croma Offline is <strong>₹44,490</strong>',
+        offTitle: 'Offline Check: Reliance Digital (2.8 km)',
+        offSub: 'Walk-in UPI/Cash price = <strong>₹48,990</strong> (₹1,000 cheaper!)',
+        p2Price: '₹48,490',
+        p2Title: 'Lenovo IdeaPad Slim 3 (Ryzen 5, 16GB) • Amazon UPI',
+        p2Sub: 'No card needed • Arrives in 2 days • Trust Score 96/100'
+      },
+      grocery: {
+        prompt: 'Weekly groceries (milk, atta, eggs, oil, coffee, onions) under ₹1,000 delivered in 15 mins.',
+        pills: ['✓ 6 Exact-Match Items', '✓ Zepto + Blinkit + Instamart', '✓ Handling & Surge Fees Included', '✓ 11–14 Min ETA'],
+        save: 'SAVES ₹118',
+        img: 'assets/grocery-basket.svg',
+        title: 'Split-Basket: Zepto (4 items) + Blinkit (2 items)',
+        meta: 'Includes handling, small-cart & rain surge fee math',
+        eta: '✓ Both arrive in 11–14 mins',
+        storeLbl: 'Highest Single-App Cart (Blinkit)',
+        base: '₹960',
+        cardLbl: 'Split-Cart Savings + Free Delivery',
+        disc: '−₹118',
+        final: '₹842',
+        b1: '• <strong>UPI / Cash:</strong> Pay <strong>₹842</strong> across Zepto + Blinkit',
+        b2: '• <strong>Optional Bank Offer:</strong> RuPay UPI gives extra ₹35 cashback on Zepto',
+        offTitle: 'Offline Option: Reliance Fresh (0.7 km)',
+        offSub: 'Walk-in price = <strong>₹815</strong> (zero delivery/handling fees)',
+        p2Price: '₹914',
+        p2Title: 'Single-App Option: Zepto Super Saver',
+        p2Sub: 'All 6 items in 1 delivery • ₹14 handling fee included'
+      }
+    };
+
+    function loadPreset(key) {
+      const p = PRESETS[key];
+      document.getElementById('ai-prompt').value = p.prompt;
+      applyPlan(p);
+      showPlToast('AI Shopping Summary updated!');
+    }
+    function applyPlan(p) {
+      document.getElementById('ai-pills').innerHTML = p.pills.map(t => `<span class="px-2 py-0.5 rounded-full bg-white border border-brand-soft">${t}</span>`).join('');
+      document.getElementById('plan-save').textContent = p.save;
+      document.getElementById('p1-img').src = p.img;
+      document.getElementById('p1-title').textContent = p.title;
+      document.getElementById('p1-meta').textContent = p.meta;
+      document.getElementById('p1-eta').textContent = p.eta;
+      document.getElementById('p1-store-lbl').textContent = p.storeLbl;
+      document.getElementById('p1-base').textContent = p.base;
+      document.getElementById('p1-card-lbl').textContent = p.cardLbl;
+      document.getElementById('p1-disc').textContent = p.disc;
+      document.getElementById('p1-final').textContent = p.final;
+      document.getElementById('bank-line-1').innerHTML = p.b1;
+      document.getElementById('bank-line-2').innerHTML = p.b2;
+      document.getElementById('p1-off-title').textContent = p.offTitle;
+      document.getElementById('p1-off-sub').innerHTML = p.offSub;
+      document.getElementById('p2-price').textContent = p.p2Price;
+      document.getElementById('p2-title').textContent = p.p2Title;
+      document.getElementById('p2-sub').textContent = p.p2Sub;
+    }
+    function runAgent() {
+      const txt = document.getElementById('ai-prompt').value.toLowerCase();
+      showPlToast('Scanning stores, local shops & eligible offers...');
+      setTimeout(() => {
+        if (txt.includes('grocer') || txt.includes('milk') || txt.includes('blinkit') || txt.includes('zepto')) {
+          applyPlan(PRESETS.grocery);
+        } else if (txt.includes('hdfc') || txt.includes('sbi') || txt.includes('icici') || txt.includes('axis') || txt.includes('card')) {
+          applyPlan(PRESETS.laptop);
+        } else {
+          applyPlan(PRESETS.laptop_nocard);
+        }
+      }, 450);
+    }
+    function showPlToast(msg) {
+      const t = document.getElementById('pl-toast');
+      t.textContent = msg; t.hidden = false;
+      setTimeout(() => t.hidden = true, 2300);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160">
+  <rect width="240" height="160" rx="16" fill="#FEF3C7"/>
+  <path d="M64 74 H176 L164 134 H76 Z" fill="#F59E0B"/>
+  <path d="M88 74 L106 42 M152 74 L134 42" stroke="#B45309" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="102" cy="64" r="14" fill="#10B981"/>
+  <circle cx="132" cy="60" r="16" fill="#EF4444"/>
+  <rect x="112" y="42" width="16" height="32" rx="4" fill="#4F46E5"/>
+  <text x="120" y="110" text-anchor="middle" font-family="Outfit,sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">10-MIN CART</text>
+</svg>

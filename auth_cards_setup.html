@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Sign In & Card Setup | Priceloom</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'brand': '#4F46E5',
+            'brand-dark': '#3730A3',
+            'brand-light': '#6366F1',
+            'brand-soft': '#E0E7FF',
+            'brand-tint': '#EEF2FF',
+            'mint': '#059669',
+            'mint-light': '#10B981',
+            'mint-soft': '#D1FAE5',
+            'accent': '#F59E0B',
+            'accent-deep': '#D97706',
+            'accent-soft': '#FEF3C7',
+            'surface': '#F8FAFC',
+            'card': '#FFFFFF',
+            'ink': '#0F172A',
+            'muted': '#64748B',
+            'line': '#E2E8F0',
+            'danger': '#DC2626',
+          },
+          fontFamily: {
+            'display': ['"Outfit"', 'sans-serif'],
+            'body': ['"Inter"', 'sans-serif'],
+            'mono': ['"Chivo Mono"', 'monospace'],
+          },
+          borderRadius: {
+            'sm': '6px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '22px',
+            'full': '9999px',
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --pl-bg: #F8FAFC;
+      --pl-surface: #FFFFFF;
+      --pl-ink: #0F172A;
+      --pl-muted: #64748B;
+      --pl-primary: #4F46E5;
+      --pl-mint: #059669;
+      --pl-border: #E2E8F0;
+      --pl-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .btn-primary {
+      background: linear-gradient(135deg, #4F46E5, #6366F1);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.28);
+      transition: transform 0.16s ease, filter 0.16s ease;
+    }
+    .btn-primary:active { transform: scale(0.97); }
+    .btn-mint {
+      background: linear-gradient(135deg, #059669, #10B981);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(5, 150, 105, 0.26);
+      transition: transform 0.16s ease;
+    }
+    .btn-mint:active { transform: scale(0.97); }
+    .card-soft {
+      background: #FFFFFF;
+      border: 1px solid var(--pl-border);
+      box-shadow: var(--pl-shadow);
+    }
+    .ai-fab-icon {
+      width: 52px; height: 52px; display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 50%; background: linear-gradient(145deg, #4F46E5, #059669); color: #FFFFFF; font-size: 25px;
+      box-shadow: 0 8px 18px rgba(79, 70, 229, 0.34), 0 0 0 4px #EEF2FF;
+      margin-top: -16px;
+      transition: transform 0.16s ease;
+    }
+    .ai-fab-icon:active { transform: scale(0.93); }
+
+    /* Desktop Android Device Presentation Board */
+    html, body { min-height: 100%; background: #E7ECF5; margin: 0; font-family: 'Inter', sans-serif; color: var(--pl-ink); }
+    body {
+      min-height: 100vh; padding: 54px 20px 36px; display: flex; align-items: flex-start; justify-content: center; position: relative;
+      background-image: radial-gradient(circle at 15% 10%, rgba(255,255,255,0.92), transparent 34%), radial-gradient(circle at 85% 85%, rgba(79,70,229,0.14), transparent 38%);
+    }
+    body::before {
+      content: "PRICELOOM / AI SHOPPING INTELLIGENCE • ANDROID PROTOTYPE";
+      position: absolute; top: 20px; left: 26px; font: 800 11px Inter, Arial, sans-serif; letter-spacing: .16em; color: #312E81;
+    }
+    body::after {
+      content: "INDIGO & EMERALD • 390 × 844";
+      position: absolute; top: 20px; right: 26px; font: 700 10px Inter, Arial, sans-serif; letter-spacing: .12em; color: #475569;
+    }
+    .app-shell {
+      width: 390px; max-width: 390px; height: min(844px, calc(100vh - 96px)); min-height: 660px; max-height: 844px;
+      margin: 0 auto; position: relative; overflow: hidden;
+      border: 9px solid #0F172A; border-radius: 42px; background: var(--pl-bg);
+      box-shadow: 0 0 0 1px #FFFFFF, 0 26px 70px rgba(15, 23, 42, 0.22);
+      display: flex; flex-direction: column;
+    }
+    .app-scroll {
+      flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    }
+    .app-scroll::-webkit-scrollbar { display: none; }
+    nav[aria-label="Main navigation"] {
+      position: absolute; left: 0; right: 0; bottom: 0; width: 100%; z-index: 30;
+    }
+
+    /* Native Full-Screen Smooth Experience on Mobile Android Devices */
+    @media (max-width: 480px) {
+      body { padding: 0 !important; background: var(--pl-bg) !important; }
+      body::before, body::after { display: none !important; }
+      .app-shell {
+        width: 100vw !important; max-width: 100vw !important;
+        height: 100dvh !important; max-height: none !important; min-height: 100dvh !important;
+        border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="app-scroll px-5 py-6 flex flex-col gap-5">
+      <header class="flex items-center justify-between">
+        <a href="splash_onboarding.html" aria-label="Back" class="w-10 h-10 rounded-full bg-white border border-line flex items-center justify-center text-ink">
+          <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+        </a>
+        <span class="font-display font-bold text-lg text-ink">Price<span class="text-brand">loom</span></span>
+        <div class="w-10"></div>
+      </header>
+
+      <!-- Step 1: Mobile OTP -->
+      <main id="step-1" class="flex-1 flex flex-col gap-5">
+        <div>
+          <h1 class="font-display text-2xl font-extrabold text-ink">Welcome to Priceloom</h1>
+          <p class="text-sm text-muted mt-1">Sign in to sync price drop alerts, saved card offers, and AI shopping plans.</p>
+        </div>
+
+        <form class="flex flex-col gap-4" onsubmit="event.preventDefault(); goStep('step-2');">
+          <div class="flex flex-col gap-1.5">
+            <label for="ph" class="text-xs font-semibold text-ink">Mobile Number</label>
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-3 rounded-xl bg-white border border-line font-mono text-sm font-semibold">+91</span>
+              <input id="ph" type="tel" value="98765 43210" class="flex-1 px-3.5 py-3 rounded-xl bg-white border border-line text-sm font-mono focus:border-brand focus:ring-0">
+            </div>
+          </div>
+          <button type="submit" class="w-full min-h-[48px] rounded-full btn-primary font-display font-bold text-[15px]">Continue with OTP</button>
+        </form>
+
+        <div class="p-3.5 rounded-2xl bg-mint-soft/60 border border-emerald-200 flex items-start gap-2.5">
+          <span class="material-symbols-outlined text-mint text-[20px] mt-0.5">shield_lock</span>
+          <p class="text-xs text-ink leading-relaxed"><strong>Zero Account Linking:</strong> Unlike browser extensions, Priceloom never asks for your Amazon/Flipkart passwords or card numbers.</p>
+        </div>
+      </main>
+
+      <!-- Step 2: Select Bank Cards & Locality -->
+      <main id="step-2" hidden class="flex-1 flex flex-col gap-4">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full bg-brand-soft text-brand text-[10px] font-bold uppercase">Safe Card Math</span>
+          <h1 class="font-display text-2xl font-extrabold text-ink mt-1">Select your cards &amp; city</h1>
+          <p class="text-xs text-muted mt-1">Tap the card types you own (no card numbers needed) so Priceloom shows your true final checkout price.</p>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <label class="text-xs font-bold text-ink">Your Credit / Debit Cards</label>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="toggleCard(this,'HDFC Millennia CC')" class="c-chip px-3 py-2 rounded-xl bg-brand text-white text-xs font-bold">✓ HDFC Millennia CC</button>
+            <button type="button" onclick="toggleCard(this,'SBI Cashback CC')" class="c-chip px-3 py-2 rounded-xl bg-brand text-white text-xs font-bold">✓ SBI Cashback CC</button>
+            <button type="button" onclick="toggleCard(this,'ICICI Amazon Pay')" class="c-chip px-3 py-2 rounded-xl bg-white border border-line text-ink text-xs font-semibold">ICICI Amazon Pay</button>
+            <button type="button" onclick="toggleCard(this,'Axis Flipkart CC')" class="c-chip px-3 py-2 rounded-xl bg-white border border-line text-ink text-xs font-semibold">Axis Flipkart CC</button>
+            <button type="button" onclick="toggleCard(this,'HDFC Debit Card')" class="c-chip px-3 py-2 rounded-xl bg-white border border-line text-ink text-xs font-semibold">HDFC Debit Card</button>
+            <button type="button" onclick="toggleCard(this,'RuPay UPI')" class="c-chip px-3 py-2 rounded-xl bg-white border border-line text-ink text-xs font-semibold">RuPay UPI</button>
+          </div>
+        </div>
+
+        <div>
+          <label class="text-xs font-bold text-ink">Your Locality / Pincode (for Offline Radar &amp; 10-Min Apps)</label>
+          <input id="setup-loc" type="text" value="Lalpur, Ranchi (834001)" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-white border border-line text-sm">
+        </div>
+
+        <button type="button" onclick="saveAndEnter()" class="mt-2 w-full min-h-[48px] rounded-full btn-primary font-display font-bold text-[15px] flex items-center justify-center gap-2">
+          <span>Launch Priceloom</span>
+          <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+        </button>
+      </main>
+    </div>
+  </div>
+  <script>
+    const activeCards = new Set(['HDFC Millennia CC', 'SBI Cashback CC']);
+    function goStep(id) {
+      document.getElementById('step-1').hidden = (id !== 'step-1');
+      document.getElementById('step-2').hidden = (id !== 'step-2');
+    }
+    function toggleCard(btn, name) {
+      if (activeCards.has(name)) {
+        activeCards.delete(name);
+        btn.className = 'c-chip px-3 py-2 rounded-xl bg-white border border-line text-ink text-xs font-semibold';
+        btn.textContent = name;
+      } else {
+        activeCards.add(name);
+        btn.className = 'c-chip px-3 py-2 rounded-xl bg-brand text-white text-xs font-bold';
+        btn.textContent = '✓ ' + name;
+      }
+    }
+    function saveAndEnter() {
+      localStorage.setItem('priceloom_cards', JSON.stringify(Array.from(activeCards)));
+      const loc = document.getElementById('setup-loc').value.trim();
+      if (loc) localStorage.setItem('priceloom_loc', loc);
+      window.location.href = 'home_discover.html';
+    }
+  </script>
+</body>
+</html>

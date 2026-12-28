@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Home & Discover | Priceloom</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'brand': '#4F46E5',
+            'brand-dark': '#3730A3',
+            'brand-light': '#6366F1',
+            'brand-soft': '#E0E7FF',
+            'brand-tint': '#EEF2FF',
+            'mint': '#059669',
+            'mint-light': '#10B981',
+            'mint-soft': '#D1FAE5',
+            'accent': '#F59E0B',
+            'accent-deep': '#D97706',
+            'accent-soft': '#FEF3C7',
+            'surface': '#F8FAFC',
+            'card': '#FFFFFF',
+            'ink': '#0F172A',
+            'muted': '#64748B',
+            'line': '#E2E8F0',
+            'danger': '#DC2626',
+          },
+          fontFamily: {
+            'display': ['"Outfit"', 'sans-serif'],
+            'body': ['"Inter"', 'sans-serif'],
+            'mono': ['"Chivo Mono"', 'monospace'],
+          },
+          borderRadius: {
+            'sm': '6px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '22px',
+            'full': '9999px',
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --pl-bg: #F8FAFC;
+      --pl-surface: #FFFFFF;
+      --pl-ink: #0F172A;
+      --pl-muted: #64748B;
+      --pl-primary: #4F46E5;
+      --pl-mint: #059669;
+      --pl-border: #E2E8F0;
+      --pl-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .btn-primary {
+      background: linear-gradient(135deg, #4F46E5, #6366F1);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.28);
+      transition: transform 0.16s ease, filter 0.16s ease;
+    }
+    .btn-primary:active { transform: scale(0.97); }
+    .btn-mint {
+      background: linear-gradient(135deg, #059669, #10B981);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(5, 150, 105, 0.26);
+      transition: transform 0.16s ease;
+    }
+    .btn-mint:active { transform: scale(0.97); }
+    .card-soft {
+      background: #FFFFFF;
+      border: 1px solid var(--pl-border);
+      box-shadow: var(--pl-shadow);
+    }
+    .ai-fab-icon {
+      width: 52px; height: 52px; display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 50%; background: linear-gradient(145deg, #4F46E5, #059669); color: #FFFFFF; font-size: 25px;
+      box-shadow: 0 8px 18px rgba(79, 70, 229, 0.34), 0 0 0 4px #EEF2FF;
+      margin-top: -16px;
+      transition: transform 0.16s ease;
+    }
+    .ai-fab-icon:active { transform: scale(0.93); }
+
+    /* Desktop Android Device Presentation Board */
+    html, body { min-height: 100%; background: #E7ECF5; margin: 0; font-family: 'Inter', sans-serif; color: var(--pl-ink); }
+    body {
+      min-height: 100vh; padding: 54px 20px 36px; display: flex; align-items: flex-start; justify-content: center; position: relative;
+      background-image: radial-gradient(circle at 15% 10%, rgba(255,255,255,0.92), transparent 34%), radial-gradient(circle at 85% 85%, rgba(79,70,229,0.14), transparent 38%);
+    }
+    body::before {
+      content: "PRICELOOM / AI SHOPPING INTELLIGENCE • ANDROID PROTOTYPE";
+      position: absolute; top: 20px; left: 26px; font: 800 11px Inter, Arial, sans-serif; letter-spacing: .16em; color: #312E81;
+    }
+    body::after {
+      content: "INDIGO & EMERALD • 390 × 844";
+      position: absolute; top: 20px; right: 26px; font: 700 10px Inter, Arial, sans-serif; letter-spacing: .12em; color: #475569;
+    }
+    .app-shell {
+      width: 390px; max-width: 390px; height: min(844px, calc(100vh - 96px)); min-height: 660px; max-height: 844px;
+      margin: 0 auto; position: relative; overflow: hidden;
+      border: 9px solid #0F172A; border-radius: 42px; background: var(--pl-bg);
+      box-shadow: 0 0 0 1px #FFFFFF, 0 26px 70px rgba(15, 23, 42, 0.22);
+      display: flex; flex-direction: column;
+    }
+    .app-scroll {
+      flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    }
+    .app-scroll::-webkit-scrollbar { display: none; }
+    nav[aria-label="Main navigation"] {
+      position: absolute; left: 0; right: 0; bottom: 0; width: 100%; z-index: 30;
+    }
+
+    /* Native Full-Screen Smooth Experience on Mobile Android Devices */
+    @media (max-width: 480px) {
+      body { padding: 0 !important; background: var(--pl-bg) !important; }
+      body::before, body::after { display: none !important; }
+      .app-shell {
+        width: 100vw !important; max-width: 100vw !important;
+        height: 100dvh !important; max-height: none !important; min-height: 100dvh !important;
+        border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="app-scroll pb-[88px]">
+      <header class="sticky top-0 z-20 bg-surface/95 backdrop-blur-md border-b border-line px-4 pt-3.5 pb-3 flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <button type="button" onclick="openLocModal()" class="flex items-center gap-2 min-w-0 text-left group">
+            <span class="w-9 h-9 rounded-full bg-brand-soft text-brand flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]">location_on</span>
+            </span>
+            <div class="min-w-0">
+              <p class="text-[10px] font-bold text-brand uppercase tracking-wider">Online + Offline Radar</p>
+              <p class="font-display font-bold text-sm text-ink flex items-center gap-0.5">
+                <span id="active-loc-text" class="truncate">Lalpur, Ranchi (834001)</span>
+                <span class="material-symbols-outlined text-[18px] text-brand">keyboard_arrow_down</span>
+              </p>
+            </div>
+          </button>
+          <a href="alerts_notifications.html" aria-label="Price Alerts" class="relative w-9 h-9 rounded-full bg-white border border-line flex items-center justify-center text-ink shrink-0">
+            <span class="material-symbols-outlined text-[20px]">notifications</span>
+            <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-danger"></span>
+          </a>
+        </div>
+
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined text-[20px] text-muted absolute left-3.5 pointer-events-none">search</span>
+          <input id="home-q" type="search" oninput="filterDeals()" placeholder="Compare Amazon, Flipkart, Blinkit, Zepto & shops..." class="w-full pl-10 pr-4 py-2.5 rounded-full bg-white border border-line text-sm text-ink focus:border-brand focus:ring-0">
+        </div>
+      </header>
+
+      <main class="px-4 pt-4 flex flex-col gap-5">
+        <!-- Personal AI Shopping Agent Hero -->
+        <section class="rounded-2xl overflow-hidden bg-gradient-to-br from-[#312E81] via-[#4F46E5] to-[#059669] text-white p-4 shadow-lg flex flex-col gap-2.5">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-full bg-white/15 text-[10px] font-bold uppercase tracking-wide">✦ Personal AI Shopping Agent</span>
+            <span class="font-mono text-[10px] text-emerald-200 font-semibold">NO CARD LOGIN</span>
+          </div>
+          <h1 class="font-display text-lg font-extrabold leading-snug">Tell AI your budget, offers &amp; deadline.</h1>
+          <p class="text-xs text-indigo-100 leading-relaxed">Prompt "Dev laptop under ₹50K, HDFC &amp; SBI offers, deliver in 7 days" — AI compares all apps + local shops.</p>
+          <a href="ai_shopping_agent.html" class="mt-1 py-2.5 px-4 rounded-full bg-white text-brand font-display font-extrabold text-xs flex items-center justify-center gap-1.5 shadow">
+            <span class="material-symbols-outlined text-[17px]">auto_awesome</span>
+            <span>Ask Priceloom AI Agent</span>
+          </a>
+        </section>
+
+        <!-- Mode Switcher: E-Commerce vs Quick-Commerce -->
+        <div class="grid grid-cols-3 p-1 rounded-full bg-white border border-line gap-1">
+          <button type="button" onclick="pickMode('all', this)" class="m-tab py-1.5 rounded-full bg-brand text-white text-xs font-bold">All Stores</button>
+          <button type="button" onclick="pickMode('ecom', this)" class="m-tab py-1.5 rounded-full text-muted text-xs font-semibold">E-Commerce</button>
+          <button type="button" onclick="pickMode('quick', this)" class="m-tab py-1.5 rounded-full text-muted text-xs font-semibold">10-Min Apps</button>
+        </div>
+
+        <!-- Verified Real Drops -->
+        <section class="flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <h2 class="font-display font-bold text-base text-ink">Verified Real Price Drops</h2>
+            <span class="text-[11px] font-bold text-mint">✓ Fake Hikes Filtered</span>
+          </div>
+
+          <a href="product_analytics.html" data-mode="ecom" data-q="asus vivobook 16 laptop development i5 16gb" class="deal-card p-3.5 rounded-2xl card-soft flex gap-3 hover:border-brand transition-colors">
+            <img src="assets/laptop-dev.svg" alt="ASUS Vivobook 16" class="w-24 h-24 rounded-xl object-cover shrink-0">
+            <div class="flex-1 min-w-0 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="px-2 py-0.5 rounded-md bg-mint-soft text-mint text-[10px] font-bold">BUY NOW • 92%</span>
+                  <span class="px-2 py-0.5 rounded-md bg-brand-tint text-brand text-[10px] font-bold">TRUST 94/100</span>
+                </div>
+                <h3 class="font-display font-bold text-sm text-ink mt-1 truncate">ASUS Vivobook 16 (i5, 16GB)</h3>
+                <p class="text-[11px] text-muted">Flipkart • 3-day ETA • Bank offers available</p>
+              </div>
+              <div class="flex items-baseline justify-between mt-1">
+                <div>
+                  <span class="font-mono font-extrabold text-base text-ink">₹49,990</span>
+                  <span class="text-[11px] text-muted line-through ml-1">₹54,990</span>
+                </div>
+                <span class="text-[10px] font-bold text-mint">Offers from ₹44.4K</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="product_analytics.html" data-mode="ecom" data-q="oneplus nord ce4 5g smartphone amazon" class="deal-card p-3.5 rounded-2xl card-soft flex gap-3 hover:border-brand transition-colors">
+            <img src="assets/phone-5g.svg" alt="5G Phone" class="w-24 h-24 rounded-xl object-cover shrink-0">
+            <div class="flex-1 min-w-0 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="px-2 py-0.5 rounded-md bg-accent-soft text-accent-deep text-[10px] font-bold">WAIT 4 DAYS</span>
+                  <span class="px-2 py-0.5 rounded-md bg-brand-tint text-brand text-[10px] font-bold">TRUST 96/100</span>
+                </div>
+                <h3 class="font-display font-bold text-sm text-ink mt-1 truncate">OnePlus Nord CE4 5G (8/256)</h3>
+                <p class="text-[11px] text-muted">Amazon • 2-day ETA • Bank offers available</p>
+              </div>
+              <div class="flex items-baseline justify-between mt-1">
+                <div>
+                  <span class="font-mono font-extrabold text-base text-ink">₹22,999</span>
+                  <span class="text-[11px] text-muted line-through ml-1">₹24,999</span>
+                </div>
+                <span class="text-[10px] font-bold text-accent-deep">Likely ₹19.9K</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="basket_optimizer.html" data-mode="quick" data-q="groceries blinkit zepto instamart milk atta oil" class="deal-card p-3.5 rounded-2xl card-soft flex gap-3 hover:border-brand transition-colors">
+            <img src="assets/grocery-basket.svg" alt="Quick Commerce Basket" class="w-24 h-24 rounded-xl object-cover shrink-0">
+            <div class="flex-1 min-w-0 flex flex-col justify-between">
+              <div>
+                <span class="px-2 py-0.5 rounded-md bg-mint-soft text-mint text-[10px] font-bold">SPLIT CART SAVES ₹118</span>
+                <h3 class="font-display font-bold text-sm text-ink mt-1 truncate">Weekly Essentials (6 Items)</h3>
+                <p class="text-[11px] text-muted">Zepto vs Blinkit vs Instamart (incl. fees)</p>
+              </div>
+              <div class="flex items-baseline justify-between mt-1">
+                <span class="font-mono font-extrabold text-base text-mint">₹842 <span class="text-[10px] text-muted font-sans">best</span></span>
+                <span class="text-[10px] font-bold text-brand">Optimize →</span>
+              </div>
+            </div>
+          </a>
+        </section>
+
+        <!-- Quick Tools Row -->
+        <section class="grid grid-cols-2 gap-3">
+          <a href="online_offline_radar.html" class="p-3.5 rounded-2xl card-soft flex flex-col gap-1.5 hover:border-brand">
+            <span class="w-9 h-9 rounded-xl bg-brand-tint text-brand flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">storefront</span></span>
+            <p class="font-display font-bold text-xs text-ink">Offline Shop Radar</p>
+            <p class="text-[11px] text-muted">Compare local stores within 2–10 km</p>
+          </a>
+          <a href="basket_optimizer.html" class="p-3.5 rounded-2xl card-soft flex flex-col gap-1.5 hover:border-brand">
+            <span class="w-9 h-9 rounded-xl bg-mint-soft text-mint flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">shopping_basket</span></span>
+            <p class="font-display font-bold text-xs text-ink">10-Min Fee Buster</p>
+            <p class="text-[11px] text-muted">Compare Blinkit, Zepto &amp; Instamart</p>
+          </a>
+        </section>
+      </main>
+    </div>
+
+    <!-- Interactive Change Location Bottom Sheet -->
+    <div id="loc-modal" hidden class="absolute inset-0 z-50 bg-ink/60 backdrop-blur-xs flex items-end justify-center">
+      <div class="w-full rounded-t-3xl bg-white p-5 flex flex-col gap-3.5 shadow-2xl max-h-[82%] overflow-y-auto">
+        <div class="flex items-center justify-between">
+          <h2 class="font-display font-extrabold text-base text-ink">Change Delivery &amp; Shop Location</h2>
+          <button type="button" onclick="closeLocModal()" aria-label="Close" class="w-8 h-8 rounded-full bg-surface border border-line flex items-center justify-center text-ink">
+            <span class="material-symbols-outlined text-[18px]">close</span>
+          </button>
+        </div>
+
+        <button type="button" onclick="selectLoc('Lalpur, Ranchi (834001)')" class="w-full p-3 rounded-2xl bg-brand-tint border border-brand-soft flex items-center gap-3 text-left">
+          <span class="w-9 h-9 rounded-full bg-brand text-white flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]">my_location</span>
+          </span>
+          <div>
+            <p class="font-display font-bold text-xs text-brand">Use Current GPS Location</p>
+            <p class="text-[11px] text-muted">Sync quick-commerce dark stores &amp; offline shops</p>
+          </div>
+        </button>
+
+        <form class="flex items-center gap-2" onsubmit="event.preventDefault(); applyCustomLoc();">
+          <input id="custom-loc-in" type="text" placeholder="Enter city, area or pincode..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-surface border border-line text-xs text-ink focus:border-brand focus:ring-0">
+          <button type="submit" class="px-4 py-2.5 rounded-xl btn-primary text-xs font-bold shrink-0">Save</button>
+        </form>
+
+        <div class="flex flex-col gap-1.5">
+          <p class="text-[10px] font-bold text-muted uppercase tracking-wider">Popular Pincodes</p>
+          <button type="button" onclick="selectLoc('Lalpur, Ranchi (834001)')" class="p-2.5 rounded-xl bg-surface border border-line flex items-center justify-between text-left hover:border-brand">
+            <span class="text-xs font-semibold text-ink">Lalpur, Ranchi (834001)</span><span class="text-[10px] font-bold text-brand">Home</span>
+          </button>
+          <button type="button" onclick="selectLoc('Koramangala, Bengaluru (560034)')" class="p-2.5 rounded-xl bg-surface border border-line flex items-center justify-between text-left hover:border-brand">
+            <span class="text-xs font-semibold text-ink">Koramangala, Bengaluru (560034)</span><span class="text-[10px] text-muted">10m stores</span>
+          </button>
+          <button type="button" onclick="selectLoc('Sector 62, Noida (201309)')" class="p-2.5 rounded-xl bg-surface border border-line flex items-center justify-between text-left hover:border-brand">
+            <span class="text-xs font-semibold text-ink">Sector 62, Noida (201309)</span><span class="text-[10px] text-muted">10m stores</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div id="pl-toast" hidden class="absolute bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-ink text-white text-xs font-semibold shadow-lg whitespace-nowrap"></div>
+
+    <nav id="main-nav" aria-label="Main navigation" class="bg-white/95 backdrop-blur-md border-t border-line grid grid-cols-5 items-center min-h-[68px] px-1">
+      <a href="home_discover.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 py-2 text-brand font-bold">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">home</span>
+        <span class="text-[11px]">Home</span>
+      </a>
+      <a href="online_offline_radar.html" class="flex flex-col items-center justify-center gap-0.5 py-2 text-muted hover:text-ink font-medium">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">radar</span>
+        <span class="text-[11px]">Radar</span>
+      </a>
+      <a href="ai_shopping_agent.html" class="flex flex-col items-center justify-center gap-0.5 py-1 text-brand">
+        <span class="ai-fab-icon material-symbols-outlined" aria-hidden="true">auto_awesome</span>
+        <span class="text-[11px] font-bold">AI Agent</span>
+      </a>
+      <a href="basket_optimizer.html" class="flex flex-col items-center justify-center gap-0.5 py-2 text-muted hover:text-ink font-medium">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">shopping_basket</span>
+        <span class="text-[11px]">Basket</span>
+      </a>
+      <a href="my_profile.html" class="flex flex-col items-center justify-center gap-0.5 py-2 text-muted hover:text-ink font-medium">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+        <span class="text-[11px]">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    let curMode = 'all';
+    function pickMode(m, btn) {
+      curMode = m;
+      document.querySelectorAll('.m-tab').forEach(b => b.className = 'm-tab py-1.5 rounded-full text-muted text-xs font-semibold');
+      btn.className = 'm-tab py-1.5 rounded-full bg-brand text-white text-xs font-bold';
+      filterDeals();
+    }
+    function filterDeals() {
+      const q = document.getElementById('home-q').value.toLowerCase().trim();
+      document.querySelectorAll('.deal-card').forEach(c => {
+        const okM = curMode === 'all' || c.dataset.mode === curMode;
+        const okQ = !q || c.dataset.q.includes(q);
+        c.hidden = !(okM && okQ);
+      });
+    }
+
+    function loadSavedLoc() {
+      const saved = localStorage.getItem('priceloom_loc');
+      if (saved) {
+        const el = document.getElementById('active-loc-text');
+        if (el) el.textContent = saved;
+      }
+    }
+    function openLocModal() { document.getElementById('loc-modal').hidden = false; }
+    function closeLocModal() { document.getElementById('loc-modal').hidden = true; }
+    function selectLoc(name) {
+      localStorage.setItem('priceloom_loc', name);
+      const el = document.getElementById('active-loc-text');
+      if (el) el.textContent = name;
+      closeLocModal();
+      showPlToast('Updated prices & shops for ' + name);
+    }
+    function applyCustomLoc() {
+      const v = document.getElementById('custom-loc-in').value.trim();
+      if (!v) return;
+      document.getElementById('custom-loc-in').value = '';
+      selectLoc(v);
+    }
+    function showPlToast(msg) {
+      const t = document.getElementById('pl-toast');
+      if (!t) return;
+      t.textContent = msg; t.hidden = false;
+      setTimeout(() => { t.hidden = true; }, 2200);
+    }
+    loadSavedLoc();
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Basket Optimizer | Priceloom</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'brand': '#4F46E5',
+            'brand-dark': '#3730A3',
+            'brand-light': '#6366F1',
+            'brand-soft': '#E0E7FF',
+            'brand-tint': '#EEF2FF',
+            'mint': '#059669',
+            'mint-light': '#10B981',
+            'mint-soft': '#D1FAE5',
+            'accent': '#F59E0B',
+            'accent-deep': '#D97706',
+            'accent-soft': '#FEF3C7',
+            'surface': '#F8FAFC',
+            'card': '#FFFFFF',
+            'ink': '#0F172A',
+            'muted': '#64748B',
+            'line': '#E2E8F0',
+            'danger': '#DC2626',
+          },
+          fontFamily: {
+            'display': ['"Outfit"', 'sans-serif'],
+            'body': ['"Inter"', 'sans-serif'],
+            'mono': ['"Chivo Mono"', 'monospace'],
+          },
+          borderRadius: {
+            'sm': '6px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '22px',
+            'full': '9999px',
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --pl-bg: #F8FAFC;
+      --pl-surface: #FFFFFF;
+      --pl-ink: #0F172A;
+      --pl-muted: #64748B;
+      --pl-primary: #4F46E5;
+      --pl-mint: #059669;
+      --pl-border: #E2E8F0;
+      --pl-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .btn-primary {
+      background: linear-gradient(135deg, #4F46E5, #6366F1);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.28);
+      transition: transform 0.16s ease, filter 0.16s ease;
+    }
+    .btn-primary:active { transform: scale(0.97); }
+    .btn-mint {
+      background: linear-gradient(135deg, #059669, #10B981);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(5, 150, 105, 0.26);
+      transition: transform 0.16s ease;
+    }
+    .btn-mint:active { transform: scale(0.97); }
+    .card-soft {
+      background: #FFFFFF;
+      border: 1px solid var(--pl-border);
+      box-shadow: var(--pl-shadow);
+    }
+    .ai-fab-icon {
+      width: 52px; height: 52px; display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 50%; background: linear-gradient(145deg, #4F46E5, #059669); color: #FFFFFF; font-size: 25px;
+      box-shadow: 0 8px 18px rgba(79, 70, 229, 0.34), 0 0 0 4px #EEF2FF;
+      margin-top: -16px;
+      transition: transform 0.16s ease;
+    }
+    .ai-fab-icon:active { transform: scale(0.93); }
+
+    /* Desktop Android Device Presentation Board */
+    html, body { min-height: 100%; background: #E7ECF5; margin: 0; font-family: 'Inter', sans-serif; color: var(--pl-ink); }
+    body {
+      min-height: 100vh; padding: 54px 20px 36px; display: flex; align-items: flex-start; justify-content: center; position: relative;
+      background-image: radial-gradient(circle at 15% 10%, rgba(255,255,255,0.92), transparent 34%), radial-gradient(circle at 85% 85%, rgba(79,70,229,0.14), transparent 38%);
+    }
+    body::before {
+      content: "PRICELOOM / AI SHOPPING INTELLIGENCE • ANDROID PROTOTYPE";
+      position: absolute; top: 20px; left: 26px; font: 800 11px Inter, Arial, sans-serif; letter-spacing: .16em; color: #312E81;
+    }
+    body::after {
+      content: "INDIGO & EMERALD • 390 × 844";
+      position: absolute; top: 20px; right: 26px; font: 700 10px Inter, Arial, sans-serif; letter-spacing: .12em; color: #475569;
+    }
+    .app-shell {
+      width: 390px; max-width: 390px; height: min(844px, calc(100vh - 96px)); min-height: 660px; max-height: 844px;
+      margin: 0 auto; position: relative; overflow: hidden;
+      border: 9px solid #0F172A; border-radius: 42px; background: var(--pl-bg);
+      box-shadow: 0 0 0 1px #FFFFFF, 0 26px 70px rgba(15, 23, 42, 0.22);
+      display: flex; flex-direction: column;
+    }
+    .app-scroll {
+      flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    }
+    .app-scroll::-webkit-scrollbar { display: none; }
+    nav[aria-label="Main navigation"] {
+      position: absolute; left: 0; right: 0; bottom: 0; width: 100%; z-index: 30;
+    }
+
+    /* Native Full-Screen Smooth Experience on Mobile Android Devices */
+    @media (max-width: 480px) {
+      body { padding: 0 !important; background: var(--pl-bg) !important; }
+      body::before, body::after { display: none !important; }
+      .app-shell {
+        width: 100vw !important; max-width: 100vw !important;
+        height: 100dvh !important; max-height: none !important; min-height: 100dvh !important;
+        border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="app-scroll pb-[88px]">
+      <header class="sticky top-0 z-20 bg-surface/95 backdrop-blur-md border-b border-line px-4 py-3.5 flex items-center justify-between">
+        <div>
+          <h1 class="font-display font-extrabold text-lg text-ink leading-tight">Basket Optimizer</h1>
+          <p class="text-[11px] text-muted">Includes handling, delivery &amp; surge fees</p>
+        </div>
+        <span class="px-2.5 py-1 rounded-full bg-mint-soft text-mint text-[10px] font-bold">6 ITEMS</span>
+      </header>
+
+      <main class="px-4 pt-4 flex flex-col gap-4">
+        <div class="grid grid-cols-2 p-1 rounded-full bg-white border border-line gap-1">
+          <button id="opt-split" type="button" onclick="setBasketMode('split')" class="py-2 rounded-full bg-brand text-white text-xs font-bold">Smart Split (₹842)</button>
+          <button id="opt-single" type="button" onclick="setBasketMode('single')" class="py-2 rounded-full text-muted text-xs font-semibold">Single App (₹914)</button>
+        </div>
+
+        <section id="view-split" class="flex flex-col gap-3">
+          <div class="p-4 rounded-2xl bg-gradient-to-br from-[#059669] to-[#10B981] text-white shadow-md flex items-center justify-between">
+            <div>
+              <p class="text-[10px] font-bold uppercase text-emerald-100">Optimized Split-Cart Total</p>
+              <p class="font-mono font-extrabold text-2xl mt-0.5">₹842</p>
+              <p class="text-[11px] text-emerald-50">You save <strong>₹118</strong> vs highest app (Blinkit ₹960)</p>
+            </div>
+            <span class="px-3 py-1.5 rounded-full bg-white/20 text-xs font-bold">12 min ETA</span>
+          </div>
+
+          <div class="p-3.5 rounded-2xl card-soft flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-display font-bold text-sm text-brand">Zepto (4 Items) • 11 min</span>
+              <span class="font-mono font-bold text-sm text-ink">₹584</span>
+            </div>
+            <p class="text-[11px] text-muted">Aashirvaad Atta 5kg, Amul Gold 1L, Fortune Oil 1L, Onions 1kg</p>
+            <p class="text-[10px] text-mint font-semibold">✓ ₹0 Delivery • ₹9 Handling included</p>
+          </div>
+
+          <div class="p-3.5 rounded-2xl card-soft flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-display font-bold text-sm text-amber-600">Blinkit (2 Items) • 12 min</span>
+              <span class="font-mono font-bold text-sm text-ink">₹258</span>
+            </div>
+            <p class="text-[11px] text-muted">Nescafe Classic 100g, Farm Eggs (12 pcs)</p>
+            <p class="text-[10px] text-mint font-semibold">✓ ₹0 Delivery • ₹5 Handling included</p>
+          </div>
+        </section>
+
+        <section id="view-single" hidden class="flex flex-col gap-2.5">
+          <div class="p-3.5 rounded-2xl card-soft border-2 border-brand flex items-center justify-between">
+            <div>
+              <span class="px-2 py-0.5 rounded-md bg-brand-soft text-brand text-[10px] font-bold">CHEAPEST SINGLE APP</span>
+              <p class="font-display font-bold text-sm text-ink mt-1">Zepto • 11 min</p>
+              <p class="text-[11px] text-muted">Items ₹900 + ₹14 handling + ₹0 delivery</p>
+            </div>
+            <span class="font-mono font-extrabold text-base text-brand">₹914</span>
+          </div>
+
+          <div class="p-3.5 rounded-2xl card-soft flex items-center justify-between">
+            <div>
+              <p class="font-display font-bold text-sm text-ink">Swiggy Instamart • 14 min</p>
+              <p class="text-[11px] text-muted">Items ₹918 + ₹19 handling + ₹0 delivery</p>
+            </div>
+            <span class="font-mono font-bold text-base text-ink">₹937</span>
+          </div>
+
+          <div class="p-3.5 rounded-2xl card-soft flex items-center justify-between">
+            <div>
+              <p class="font-display font-bold text-sm text-ink">Blinkit • 12 min</p>
+              <p class="text-[11px] text-muted">Items ₹926 + ₹14 handling + ₹20 surge</p>
+            </div>
+            <span class="font-mono font-bold text-base text-danger">₹960</span>
+          </div>
+        </section>
+
+        <button type="button" onclick="showBToast('Cart links copied for 1-tap checkout!')" class="w-full min-h-[48px] rounded-full btn-primary font-display font-bold text-sm">
+          Checkout Optimized Basket
+        </button>
+      </main>
+    </div>
+
+    <div id="b-toast" hidden class="absolute bottom-20 left-1/2 -translate-x-1/2 z-40 px-4 py-2 rounded-full bg-ink text-white text-xs font-semibold shadow-lg whitespace-nowrap"></div>
+    <nav id="main-nav" aria-label="Main navigation" class="bg-white/95 backdrop-blur-md border-t border-line grid grid-cols-5 items-center min-h-[68px] px-1">
+      <a href="home_discover.html" class="flex flex-col items-center justify-center gap-0.5 py-2 text-muted hover:text-ink font-medium">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+        <span class="text-[11px]">Home</span>
+      </a>
+      <a href="online_offline_radar.html" class="flex flex-col items-center justify-center gap-0.5 py-2 text-muted hover:text-ink font-medium">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">radar</span>
+        <span class="text-[11px]">Radar</span>
+      </a>
+      <a href="ai_shopping_agent.html" class="flex flex-col items-center justify-center gap-0.5 py-1 text-brand">
+        <span class="ai-fab-icon material-symbols-outlined" aria-hidden="true">auto_awesome</span>
+        <span class="text-[11px] font-bold">AI Agent</span>
+      </a>
+      <a href="basket_optimizer.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 py-2 text-brand font-bold">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">shopping_basket</span>
+        <span class="text-[11px]">Basket</span>
+      </a>
+      <a href="my_profile.html" class="flex flex-col items-center justify-center gap-0.5 py-2 text-muted hover:text-ink font-medium">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+        <span class="text-[11px]">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    function setBasketMode(m) {
+      const sp = document.getElementById('opt-split'), sg = document.getElementById('opt-single');
+      document.getElementById('view-split').hidden = (m !== 'split');
+      document.getElementById('view-single').hidden = (m !== 'single');
+      if (m === 'split') {
+        sp.className = 'py-2 rounded-full bg-brand text-white text-xs font-bold';
+        sg.className = 'py-2 rounded-full text-muted text-xs font-semibold';
+      } else {
+        sg.className = 'py-2 rounded-full bg-brand text-white text-xs font-bold';
+        sp.className = 'py-2 rounded-full text-muted text-xs font-semibold';
+      }
+    }
+    function showBToast(msg) {
+      const t = document.getElementById('b-toast');
+      t.textContent = msg; t.hidden = false;
+      setTimeout(() => t.hidden = true, 2300);
+    }
+  </script>
+</body>
+</html>
